@@ -1,0 +1,8 @@
+{
+  "name": "FinEdge Pro",
+  "description": "A high-performance accounting and finance platform featuring real-time transaction processing, AI insights, and multi-modal Gemini capabilities.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
