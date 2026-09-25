@@ -1,8 +1,7 @@
 {
   "name": "FinEdge Pro",
-  "description": "A high-performance accounting and finance platform featuring real-time transaction processing, AI insights, and multi-modal Gemini capabilities.",
+  "description": "Offline-first accounting for SMEs: real-time ledger, smart invoicing, local analytics, and optional Gemini-powered insights, chat and voice assistance.",
   "requestFramePermissions": [
-    "camera",
     "microphone"
   ]
 }

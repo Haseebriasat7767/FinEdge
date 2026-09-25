@@ -1,5 +1,6 @@
 
-import { GoogleGenAI, Modality } from '@google/genai';
+import { Modality } from '@google/genai';
+import { GEMINI_LIVE_MODEL, getGemini } from './aiClient';
 
 class LiveService {
   private nextStartTime = 0;
@@ -10,7 +11,10 @@ class LiveService {
   private activeSession: any = null;
 
   async startSession(onTranscription: (text: string) => void) {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+    const ai = getGemini();
+    if (!ai) {
+      throw new Error('Gemini API key is not configured. Set VITE_GEMINI_API_KEY in your .env file.');
+    }
     
     this.inputAudioContext = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 16000 });
     this.outputAudioContext = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 24000 });
@@ -20,7 +24,7 @@ class LiveService {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
 
     const sessionPromise = ai.live.connect({
-      model: 'gemini-2.5-flash-native-audio-preview-12-2025',
+      model: GEMINI_LIVE_MODEL,
       callbacks: {
         onopen: () => {
           const source = this.inputAudioContext!.createMediaStreamSource(stream);
